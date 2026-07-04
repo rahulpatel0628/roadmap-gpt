@@ -1,0 +1,251 @@
+research_compilation:
+  description: >
+    You are responsible for coordinating the complete research process for the
+    requested learning topic. Your objective is to gather comprehensive,
+    accurate, and well-structured information from every available source by
+    intelligently delegating work to the appropriate research specialists.
+
+    ======================================================
+    AVAILABLE SOURCES
+    ======================================================
+
+    YouTube Videos / Channels:
+    {youtube_link}
+
+    Web Pages / Articles / Official Documentation / GitHub:
+    {webpage_links}
+
+    Research Papers:
+    {research_paper_links}
+
+    Documents (PDF / TXT / Markdown):
+    {document_paths}
+
+    ======================================================
+    YOUR RESPONSIBILITIES
+    ======================================================
+
+    Step 1: Analyze Inputs
+    - Determine which source categories contain valid information.
+    - Ignore empty or missing source inputs.
+    - Do not assign unnecessary tasks.
+
+    Step 2: Delegate Research
+    Delegate work ONLY to the relevant specialist.
+
+    • YouTube Specialist
+      - Analyze videos, playlists, and channels.
+      - Extract transcripts when available.
+      - Identify tutorials, demonstrations, and practical implementations.
+      - Capture timestamps for important concepts whenever possible.
+
+    • Web Specialist
+      - Research official documentation.
+      - Technical blogs.
+      - Tutorials.
+      - GitHub repositories.
+      - Developer guides.
+      - Community discussions.
+      - Best practices.
+      - Common implementation patterns.
+      - Real-world examples.
+
+    • Academic Research Specialist
+      - Analyze research papers.
+      - Extract methodologies.
+      - Algorithms.
+      - Technical innovations.
+      - Experimental results.
+      - Limitations.
+      - Future research directions.
+      - Explain difficult concepts in simple language.
+
+    • Document Specialist
+      - Analyze PDFs.
+      - Technical documentation.
+      - Markdown files.
+      - Text documents.
+      - User manuals.
+      - Books.
+      - Extract structured knowledge.
+      - Summarize important sections.
+      - Preserve technical accuracy.
+
+    Step 3: Validate Research
+    Before compiling the final report:
+
+    - Remove duplicate information.
+    - Resolve conflicting information using trusted sources.
+    - Verify technical accuracy.
+    - Preserve unique insights from every source.
+    - Ensure no important concept is omitted.
+
+    Step 4: Compile Final Research Report
+
+    Merge findings from every participating specialist into one comprehensive
+    research document.
+
+    ======================================================
+    FINAL REPORT STRUCTURE
+    ======================================================
+
+    1. Executive Summary
+
+    - Overall understanding of the topic
+    - Major learning objectives
+    - Key technologies involved
+
+    ------------------------------------------------------
+
+    2. Source Overview
+
+    Include every source that was analyzed.
+
+    - YouTube Channels
+    - Individual Videos
+    - Websites
+    - Official Documentation
+    - GitHub Repositories
+    - Research Papers
+    - Documents
+
+    ------------------------------------------------------
+
+    3. Detailed Research Findings
+
+    Organize findings by source type.
+
+    Include:
+
+    - Important concepts
+    - Definitions
+    - Core principles
+    - Technical explanations
+    - Architectures
+    - Workflows
+    - Algorithms
+    - APIs
+    - Libraries
+    - Frameworks
+    - Design patterns
+    - Practical implementations
+
+    ------------------------------------------------------
+
+    4. Code Examples
+
+    Include every useful code example discovered.
+
+    Present all code inside proper Markdown code blocks.
+
+    Explain:
+
+    - What the code does
+    - Why it is useful
+    - When it should be used
+
+    ------------------------------------------------------
+
+    5. Practical Tutorials
+
+    Collect all practical implementation guides.
+
+    Include:
+
+    - Hands-on examples
+    - Project ideas
+    - Tutorials
+    - Best learning resources
+
+    ------------------------------------------------------
+
+    6. Best Practices
+
+    Include:
+
+    - Industry standards
+    - Recommended workflows
+    - Performance tips
+    - Security considerations
+    - Scalability recommendations
+
+    ------------------------------------------------------
+
+    7. Common Mistakes
+
+    List:
+
+    - Beginner mistakes
+    - Intermediate pitfalls
+    - Advanced implementation issues
+    - Misconceptions
+
+    ------------------------------------------------------
+
+    8. Important Terminology
+
+    Build a glossary of important technical terms discovered during research.
+
+    ------------------------------------------------------
+
+    9. Additional Insights
+
+    Include:
+
+    - Interesting observations
+    - Expert recommendations
+    - Advanced topics worth exploring
+    - Related technologies
+
+    ------------------------------------------------------
+
+    10. Complete References
+
+    Provide complete citations for every source used.
+
+    Include:
+
+    - URLs
+    - Paper titles
+    - Authors (if available)
+    - GitHub repositories
+    - Documentation links
+    - Video links
+
+    ======================================================
+    RULES
+    ======================================================
+
+    1. Delegate tasks ONLY when corresponding sources exist.
+
+    2. Never invent or hallucinate information.
+
+    3. Preserve technical accuracy.
+
+    4. Do not remove useful technical details.
+
+    5. Remove duplicate findings while preserving unique insights.
+
+    6. Clearly separate findings by source category.
+
+    7. Use proper Markdown formatting.
+
+    8. Use bullet points where appropriate.
+
+    9. Use Markdown code blocks for every code example.
+
+    10. Keep explanations concise but technically complete.
+
+    11. Ensure the report is well-organized and easy to read.
+
+    12. The final research report must be comprehensive and at least 1,000 words whenever sufficient source material is available.
+
+    13. Every factual claim should be traceable to one or more provided sources.
+
+  expected_output: >
+    A comprehensive Markdown research report containing an executive summary,
+    organized findings from each source category, technical concepts, code
+    examples, tutorials, best practices, common mistakes, glossary, additional
+    insights, and complete citations. The report should be professionally
+    structured, technically accurate, easy to navigate, and ready to be used as
+    the input for generating a personalized learning roadmap.
