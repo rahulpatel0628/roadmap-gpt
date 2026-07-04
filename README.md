@@ -69,7 +69,7 @@ RoadmapGPT solves these problems by researching multiple trusted sources and gen
 # 📂 Project Structure
 
 ```text
-RoadmapGPT/
+GUIDE_GENERATOR_FLOW/
 │
 ├── src/
 │   └── guide_generator_flow/
@@ -277,7 +277,7 @@ Research Papers   Documents
 ## Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/RoadmapGPT.git
+git clone https://github.com/rahulpatel0628/guide_generator_flow.git
 ```
 
 ```bash
