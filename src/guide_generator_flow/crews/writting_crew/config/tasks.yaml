@@ -1,17 +1,153 @@
-research_task:
+technical_writing:
   description: >
-    Conduct a thorough research about {topic}
-    Make sure you find any interesting and relevant information given
-    the current year is {current_year}.
-  expected_output: >
-    A list with 10 bullet points of the most relevant information about {topic}
-  agent: researcher
+    Your task is to transform the comprehensive research report into a
+    structured, engaging, and beginner-friendly learning guide.
 
-reporting_task:
-  description: >
-    Review the context you got and expand each topic into a full section for a report.
-    Make sure the report is detailed and contains any and all relevant information.
+    =====================================================
+    INPUT
+    =====================================================
+
+    Research Report:
+
+    {research_report}
+
+    =====================================================
+    OBJECTIVE
+    =====================================================
+
+    Create a complete "Getting Started Guide" for someone with absolutely
+    no prior knowledge of the topic.
+
+    The guide should gradually introduce concepts from beginner to advanced
+    while maintaining technical accuracy.
+
+    =====================================================
+    WRITING REQUIREMENTS
+    =====================================================
+
+    Organize the guide using the following structure:
+
+    1. Introduction
+       - What is this technology?
+       - Why should someone learn it?
+       - Real-world applications.
+       - Career opportunities.
+
+    2. Prerequisites
+       - Required knowledge.
+       - Recommended background.
+       - Software installation.
+       - Development environment setup.
+
+    3. Core Concepts
+       - Explain every important concept.
+       - Define technical terminology before using it.
+       - Use simple language.
+       - Include real-world analogies whenever helpful.
+
+    4. Step-by-Step Learning Path
+       - Beginner topics.
+       - Intermediate topics.
+       - Advanced topics.
+
+    5. Practical Examples
+       - Include practical code examples.
+       - Explain each example.
+       - Use proper Markdown code blocks.
+
+    6. Best Practices
+
+    7. Common Beginner Mistakes
+
+    8. Hands-on Project Ideas
+
+    9. Recommended Learning Resources
+
+    10. Summary
+
+    =====================================================
+    RULES
+    =====================================================
+
+    - Assume the reader is a complete beginner.
+    - Never skip prerequisite explanations.
+    - Keep explanations simple and engaging.
+    - Use Markdown formatting.
+    - Use headings and bullet points.
+    - Explain every code example.
+    - Preserve technical accuracy.
+    - Do not invent information that is not present in the research report.
+    - Ensure smooth transitions between sections.
+
   expected_output: >
-    A fully fledged report with the main topics, each with a full section of information.
-    Formatted as markdown without '```'
-  agent: reporting_analyst
+    A comprehensive beginner-friendly learning guide written in Markdown,
+    organized with clear headings, explanations, code examples, practical
+    projects, best practices, common mistakes, and recommended learning
+    resources. The document should be educational, engaging, and easy to
+    follow.
+
+
+content_editing:
+  description: >
+    Review and improve the generated learning guide to ensure it meets the
+    highest standards of technical accuracy, readability, organization,
+    consistency, and beginner friendliness.
+
+    =====================================================
+    INPUT
+    =====================================================
+
+    Draft Learning Guide:
+
+    {technical_writing.output}
+
+    =====================================================
+    REVIEW CHECKLIST
+    =====================================================
+
+    Carefully review the guide and improve it by:
+
+    - Correcting grammar and spelling.
+    - Improving sentence clarity.
+    - Simplifying complex explanations.
+    - Removing duplicate information.
+    - Fixing inconsistent formatting.
+    - Improving section transitions.
+    - Ensuring every technical term is explained.
+    - Verifying logical learning progression.
+    - Ensuring examples are easy to understand.
+    - Confirming Markdown formatting is correct.
+    - Making the guide more engaging and learner-friendly.
+
+    =====================================================
+    QUALITY CHECK
+    =====================================================
+
+    Before finalizing, verify that:
+
+    ✓ The guide is technically accurate.
+
+    ✓ A complete beginner can follow every section.
+
+    ✓ Concepts build naturally from simple to advanced.
+
+    ✓ No important information is missing.
+
+    ✓ The writing is clear and concise.
+
+    ✓ Formatting is professional.
+
+    ✓ Code blocks are correct.
+
+    ✓ The guide is enjoyable to read.
+
+    If any of these checks fail, revise the guide before producing the final
+    version.
+
+    The editor should improve the guide without removing valuable technical
+    information.
+
+  expected_output: >
+    A polished, publication-quality Markdown learning guide that is
+    technically accurate, professionally formatted, grammatically correct,
+    beginner-friendly, and ready for learners to follow from start to finish.
