@@ -5,7 +5,7 @@ description = "guide-generator-flow using crewAI"
 authors = [{ name = "Your Name", email = "you@example.com" }]
 requires-python = ">=3.10,<3.14"
 dependencies = [
-    "crewai[tools]",
+    "crewai[litellm,tools]",
     "selenium>=4.45.0",
     "webdriver-manager>=4.1.2",
 ]

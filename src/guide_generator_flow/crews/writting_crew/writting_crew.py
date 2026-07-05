@@ -1,7 +1,7 @@
 from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from crewai.agents.agent_builder.base_agent import BaseAgent
-from guide_generator_flow import llm
+from guide_generator_flow.llm import llm
 
 @CrewBase
 class WrittingCrew():
@@ -42,7 +42,7 @@ class WrittingCrew():
         )
     
     @crew 
-    def Crew(self) -> Crew:
+    def crew(self) -> Crew:
         return Crew(
             agents=[self.technical_writer(),
                     self.content_editor(),

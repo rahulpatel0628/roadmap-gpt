@@ -2,7 +2,7 @@ from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from crewai.agents.agent_builder.base_agent import BaseAgent
 from crewai_tools import (
-    YoutubeChannelSearchTool,
+    #YoutubeChannelSearchTool,
     SeleniumScrapingTool,
     ScrapeWebsiteTool,
     ArxivPaperTool,
@@ -27,7 +27,7 @@ class ResearchCrew():
     tasks_config="config/tasks.yaml"
 
     
-    yt_channel_search_tool=YoutubeChannelSearchTool()
+    #yt_channel_search_tool=YoutubeChannelSearchTool()
 
     web_scraping_tool=ScrapeWebsiteTool()
     selenium_search_tool=SeleniumScrapingTool()
@@ -53,7 +53,7 @@ class ResearchCrew():
     def youtube_specialist(self) -> Agent:
         return Agent(
             config=self.agents_config["youtube_specialist"],
-            tools=[self.yt_channel_search_tool],
+            #tools=[self.yt_channel_search_tool],
             llm=llm
         )
     
