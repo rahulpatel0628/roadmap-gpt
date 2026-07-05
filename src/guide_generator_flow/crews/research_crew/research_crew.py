@@ -3,7 +3,6 @@ from crewai.project import CrewBase, agent, crew, task
 from crewai.agents.agent_builder.base_agent import BaseAgent
 from crewai_tools import (
     YoutubeChannelSearchTool,
-    YoutubeVideoSearchTool,
     SeleniumScrapingTool,
     ScrapeWebsiteTool,
     ArxivPaperTool,
@@ -12,7 +11,7 @@ from crewai_tools import (
     TXTSearchTool,
     MDXSearchTool
 )
-
+from guide_generator_flow import llm
 ##Tools
 
 
@@ -27,7 +26,7 @@ class ResearchCrew():
     agents_config="config/agents.yaml"
     tasks_config="config/tasks.yaml"
 
-    yt_video_search_tool=YoutubeVideoSearchTool()
+    
     yt_channel_search_tool=YoutubeChannelSearchTool()
 
     web_scraping_tool=ScrapeWebsiteTool()
@@ -46,28 +45,32 @@ class ResearchCrew():
     @agent 
     def research_manager(self) -> Agent:
         return Agent(
-            config=self.agents_config["research_manager"]
+            config=self.agents_config["research_manager"],
+            llm=llm
         )
 
     @agent 
     def youtube_specialist(self) -> Agent:
         return Agent(
             config=self.agents_config["youtube_specialist"],
-            tools=[self.yt_channel_search_tool,self.yt_video_search_tool]
+            tools=[self.yt_channel_search_tool],
+            llm=llm
         )
     
     @agent 
     def web_specialist(self) -> Agent:
         return Agent(
             config=self.agents_config["web_specialist"],
-            tools=[self.web_scraping_tool,self.selenium_search_tool]
+            tools=[self.web_scraping_tool,self.selenium_search_tool],
+            llm=llm
         )
     
     @agent 
     def arxiv_specialist(self) -> Agent:
         return Agent(
             config=self.agents_config["arxiv_specialist"],
-            tools=[self.arxiv_search_tool]
+            tools=[self.arxiv_search_tool],
+            llm=llm
         )
     
     @agent 
@@ -78,7 +81,8 @@ class ResearchCrew():
                    self.pdf_search_tool,
                    self.text_search_tool,
                    self.markdown_search_tool
-                   ]
+                   ],
+            llm=llm
         )
     
     @task 
