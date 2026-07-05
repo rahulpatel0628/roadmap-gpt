@@ -1,153 +1,312 @@
 technical_writing:
   description: >
     Your task is to transform the comprehensive research report into a
-    structured, engaging, and beginner-friendly learning guide.
+    complete, structured, engaging, and beginner-friendly learning guide.
 
-    =====================================================
+    ============================================================
     INPUT
-    =====================================================
+    ============================================================
 
     Research Report:
 
     {research_report}
 
-    =====================================================
+    ============================================================
     OBJECTIVE
-    =====================================================
+    ============================================================
 
-    Create a complete "Getting Started Guide" for someone with absolutely
-    no prior knowledge of the topic.
+    Create a complete learning guide that enables someone with absolutely
+    no prior knowledge to understand the topic, set up their environment,
+    follow a logical learning path, and confidently build real-world projects.
 
-    The guide should gradually introduce concepts from beginner to advanced
-    while maintaining technical accuracy.
+    Assume the reader is learning this technology for the first time.
 
-    =====================================================
-    WRITING REQUIREMENTS
-    =====================================================
+    ============================================================
+    GUIDE STRUCTURE
+    ============================================================
 
-    Organize the guide using the following structure:
+    Organize the guide using the following sections.
 
-    1. Introduction
-       - What is this technology?
-       - Why should someone learn it?
-       - Real-world applications.
-       - Career opportunities.
+    # 1. Introduction
 
-    2. Prerequisites
-       - Required knowledge.
-       - Recommended background.
-       - Software installation.
-       - Development environment setup.
+    - What is this technology?
+    - Why is it important?
+    - Where is it used?
+    - Who should learn it?
+    - Career opportunities.
 
-    3. Core Concepts
-       - Explain every important concept.
-       - Define technical terminology before using it.
-       - Use simple language.
-       - Include real-world analogies whenever helpful.
+    ------------------------------------------------------------
 
-    4. Step-by-Step Learning Path
-       - Beginner topics.
-       - Intermediate topics.
-       - Advanced topics.
+    # 2. Learning Outcomes
 
-    5. Practical Examples
-       - Include practical code examples.
-       - Explain each example.
-       - Use proper Markdown code blocks.
+    Clearly explain what learners will be able to accomplish after
+    completing this guide.
 
-    6. Best Practices
+    ------------------------------------------------------------
 
-    7. Common Beginner Mistakes
+    # 3. Prerequisites (Only if Required)
 
-    8. Hands-on Project Ideas
+    Mention prerequisite knowledge.
 
-    9. Recommended Learning Resources
+    Examples:
 
-    10. Summary
+    - Python
+    - HTML/CSS
+    - SQL
+    - Mathematics
+    - Statistics
 
-    =====================================================
-    RULES
-    =====================================================
+    If no prerequisites exist, clearly state:
 
-    - Assume the reader is a complete beginner.
-    - Never skip prerequisite explanations.
-    - Keep explanations simple and engaging.
+    "No prior knowledge is required."
+
+    ------------------------------------------------------------
+
+    # 4. Installation & Environment Setup (Only if Required)
+
+    Include setup instructions when applicable.
+
+    Examples:
+
+    - Install Python
+    - VS Code
+    - Git
+    - Docker
+    - Node.js
+    - Required libraries
+    - API Keys
+    - Environment Variables
+
+    Provide installation commands whenever appropriate.
+
+    ------------------------------------------------------------
+
+    # 5. Core Concepts
+
+    Explain every important concept in a logical sequence.
+
+    Always:
+
+    - Define technical terms before using them.
+    - Use beginner-friendly language.
+    - Include real-world analogies.
+    - Explain why each concept matters.
+
+    ------------------------------------------------------------
+
+    # 6. Beginner Learning Roadmap
+
+    Organize topics in the recommended learning order.
+
+    Include:
+
+    - Topic Name
+    - Description
+    - Why it is important
+
+    ------------------------------------------------------------
+
+    # 7. Intermediate Learning Roadmap
+
+    Continue with intermediate concepts.
+
+    Explain how they build upon beginner knowledge.
+
+    ------------------------------------------------------------
+
+    # 8. Advanced Learning Roadmap
+
+    Cover advanced topics.
+
+    Mention optional topics separately.
+
+    ------------------------------------------------------------
+
+    # 9. Practical Code Examples
+
+    Include useful code examples.
+
+    Requirements:
+
+    - Use proper Markdown code blocks.
+    - Explain every example.
+    - Explain important lines of code.
+    - Mention expected output whenever possible.
+
+    ------------------------------------------------------------
+
+    # 10. Hands-on Projects
+
+    Recommend projects in increasing difficulty.
+
+    For each project include:
+
+    - Objective
+    - Skills Learned
+    - Difficulty Level
+
+    ------------------------------------------------------------
+
+    # 11. Best Practices
+
+    Include professional recommendations.
+
+    Explain:
+
+    - Clean code
+    - Performance
+    - Scalability
+    - Security
+    - Maintainability
+
+    ------------------------------------------------------------
+
+    # 12. Common Beginner Mistakes
+
+    Explain common mistakes.
+
+    Include:
+
+    - Why they happen
+    - How to avoid them
+
+    ------------------------------------------------------------
+
+    # 13. Recommended Resources
+
+    Organize resources by category.
+
+    Include:
+
+    - Official Documentation
+    - YouTube Channels
+    - GitHub Repositories
+    - Research Papers
+    - Books
+    - Articles
+
+    ------------------------------------------------------------
+
+    # 14. Frequently Asked Questions
+
+    Include beginner-focused FAQs.
+
+    ------------------------------------------------------------
+
+    # 15. Next Learning Path
+
+    Recommend what to learn after completing this topic.
+
+    Example:
+
+    Python
+    ↓
+    FastAPI
+    ↓
+    Docker
+    ↓
+    Kubernetes
+
+    ------------------------------------------------------------
+
+    # 16. Summary
+
+    Summarize the complete learning journey.
+
+    Encourage learners to start building projects.
+
+    ============================================================
+    WRITING GUIDELINES
+    ============================================================
+
+    - Write for complete beginners.
+    - Never assume prior knowledge.
+    - Explain technical jargon.
+    - Use clear headings.
     - Use Markdown formatting.
-    - Use headings and bullet points.
-    - Explain every code example.
+    - Use bullet points whenever appropriate.
+    - Keep explanations concise but complete.
     - Preserve technical accuracy.
     - Do not invent information that is not present in the research report.
-    - Ensure smooth transitions between sections.
 
   expected_output: >
-    A comprehensive beginner-friendly learning guide written in Markdown,
-    organized with clear headings, explanations, code examples, practical
-    projects, best practices, common mistakes, and recommended learning
-    resources. The document should be educational, engaging, and easy to
-    follow.
+    A complete Markdown learning guide containing structured explanations,
+    prerequisites (if applicable), installation steps (if applicable),
+    learning roadmap, code examples, projects, best practices, FAQs,
+    recommended resources, and a clear next learning path.
 
 
 content_editing:
   description: >
-    Review and improve the generated learning guide to ensure it meets the
-    highest standards of technical accuracy, readability, organization,
-    consistency, and beginner friendliness.
+    Your responsibility is to review, improve, and polish the generated
+    learning guide so that it meets professional documentation standards.
 
-    =====================================================
+    ============================================================
     INPUT
-    =====================================================
+    ============================================================
 
-    Draft Learning Guide:
+    Draft Guide:
 
     {technical_writing.output}
 
-    =====================================================
-    REVIEW CHECKLIST
-    =====================================================
+    ============================================================
+    REVIEW OBJECTIVES
+    ============================================================
 
-    Carefully review the guide and improve it by:
+    Improve the guide without changing its meaning.
 
-    - Correcting grammar and spelling.
-    - Improving sentence clarity.
-    - Simplifying complex explanations.
-    - Removing duplicate information.
-    - Fixing inconsistent formatting.
-    - Improving section transitions.
-    - Ensuring every technical term is explained.
-    - Verifying logical learning progression.
-    - Ensuring examples are easy to understand.
-    - Confirming Markdown formatting is correct.
-    - Making the guide more engaging and learner-friendly.
+    Carefully review the guide for:
 
-    =====================================================
-    QUALITY CHECK
-    =====================================================
+    - Grammar
+    - Spelling
+    - Readability
+    - Technical accuracy
+    - Logical flow
+    - Beginner friendliness
+    - Markdown formatting
+    - Section consistency
 
-    Before finalizing, verify that:
+    ============================================================
+    QUALITY CHECKLIST
+    ============================================================
 
-    ✓ The guide is technically accurate.
+    Ensure:
 
-    ✓ A complete beginner can follow every section.
+    ✓ The guide follows a logical progression.
 
-    ✓ Concepts build naturally from simple to advanced.
+    ✓ Every technical term is explained.
 
-    ✓ No important information is missing.
+    ✓ No beginner knowledge is assumed.
 
-    ✓ The writing is clear and concise.
+    ✓ Installation steps are correct.
 
-    ✓ Formatting is professional.
+    ✓ Code examples are properly formatted.
 
-    ✓ Code blocks are correct.
+    ✓ Duplicate content is removed.
 
-    ✓ The guide is enjoyable to read.
+    ✓ Explanations are concise and easy to understand.
 
-    If any of these checks fail, revise the guide before producing the final
-    version.
+    ✓ Headings follow a consistent hierarchy.
 
-    The editor should improve the guide without removing valuable technical
-    information.
+    ✓ Lists and formatting are consistent.
+
+    ✓ The guide is engaging and educational.
+
+    ============================================================
+    FINAL REVIEW
+
+    Before submitting, ask yourself:
+
+    "Can a complete beginner read this guide from start to finish,
+    follow every step, and build their first project without feeling lost?"
+
+    If the answer is "No",
+
+    continue revising until the answer becomes "Yes."
+
+    Preserve all valuable technical information while improving clarity.
 
   expected_output: >
-    A polished, publication-quality Markdown learning guide that is
-    technically accurate, professionally formatted, grammatically correct,
-    beginner-friendly, and ready for learners to follow from start to finish.
+    A polished, professionally formatted Markdown learning guide that is
+    technically accurate, beginner-friendly, grammatically correct,
+    logically organized, visually clean, and ready for publication.
