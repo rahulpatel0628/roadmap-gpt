@@ -1,89 +1,175 @@
-#!/usr/bin/env python
-from pathlib import Path
-
+from enum import Enum
+from typing import Optional
 from pydantic import BaseModel
+from crewai.flow.flow import Flow, start, listen
+from guide_generator_flow.crews.research_crew.research_crew import ResearchCrew
+from guide_generator_flow.crews.writting_crew.writting_crew import WrittingCrew
+from dotenv import load_dotenv
 
-from crewai.flow import Flow, listen, start
+load_dotenv()
 
-from guide_generator_flow.crews.content_crew.content_crew import ContentCrew
+class FlowStatus(str, Enum):
+    PENDING = "pending"
+    RUNNING = "running"
+    COMPLETED = "completed"
+    FAILED = "failed"
 
 
-class ContentState(BaseModel):
+class ResearchFlowState(BaseModel):
+    
     topic: str = ""
-    outline: str = ""
-    draft: str = ""
-    final_post: str = ""
 
+    yt_link: str = ""
+    web_link: str = ""
+    arxiv_link: str = ""
+    doc_paths: str = ""
 
-class ContentFlow(Flow[ContentState]):
+    research_report: Optional[str] = None
+    final_guide: Optional[str] = None
+
+    
+    status: FlowStatus = FlowStatus.PENDING
+    current_step: str = "Waiting"
+
+    
+    error_message: Optional[str] = None
+
+class GuideGenerationFlow(Flow[ResearchFlowState]):
 
     @start()
-    def plan_content(self, crewai_trigger_payload: dict = None):
-        print("Planning content")
+    def run_research(self):
+        """Run the Research Crew."""
 
-        if crewai_trigger_payload:
-            self.state.topic = crewai_trigger_payload.get("topic", "AI Agents")
-            print(f"Using trigger payload: {crewai_trigger_payload}")
-        else:
-            self.state.topic = "AI Agents"
+        self.state.status = FlowStatus.RUNNING
+        self.state.current_step = "Research Crew"
 
-        print(f"Topic: {self.state.topic}")
+        print("\n" + "=" * 80)
+        print("Starting Research Crew")
+        print("=" * 80)
 
-    @listen(plan_content)
-    def generate_content(self):
-        print(f"Generating content on: {self.state.topic}")
-        result = (
-            ContentCrew()
-            .crew()
-            .kickoff(inputs={"topic": self.state.topic})
-        )
+        try:
 
-        print("Content generated")
-        self.state.final_post = result.raw
+            result = (
+                ResearchCrew()
+                .crew()
+                .kickoff(
+                    inputs={
+                        "topic": self.state.topic,
+                        "youtube_link": self.state.yt_link,
+                        "webpage_links": self.state.web_link,
+                        "research_paper_links": self.state.arxiv_link,
+                        "document_paths": self.state.doc_paths,
+                    }
+                )
+            )
 
-    @listen(generate_content)
-    def save_content(self):
-        print("Saving content")
-        output_dir = Path("output")
-        output_dir.mkdir(exist_ok=True)
-        with open(output_dir / "post.md", "w") as f:
-            f.write(self.state.final_post)
-        print("Post saved to output/post.md")
+            self.state.research_report = result.raw
 
+            print("Research completed successfully.\n")
+
+            return result.raw
+
+        except Exception as e:
+
+            self.state.status = FlowStatus.FAILED
+            self.state.error_message = str(e)
+
+            raise RuntimeError(f"Research Crew failed: {e}") from e
+
+    @listen(run_research)
+    def write_guide(self, research_report: str):
+        """Run the Writing Crew."""
+
+        self.state.current_step = "Writing Crew"
+
+        print("\n" + "=" * 80)
+        print("Starting Writing Crew")
+        print("=" * 80)
+
+        try:
+
+            result = (
+                WrittingCrew()
+                .crew()
+                .kickoff(
+                    inputs={
+                        "research_report": research_report
+                    }
+                )
+            )
+
+            self.state.final_guide = result.raw
+
+            print("Writing completed successfully.\n")
+
+            return result.raw
+
+        except Exception as e:
+
+            self.state.status = FlowStatus.FAILED
+            self.state.error_message = str(e)
+
+            raise RuntimeError(f"Writing Crew failed: {e}") from e
+
+    @listen(write_guide)
+    def finish(self, final_guide: str):
+        """Finish Flow."""
+
+        self.state.status = FlowStatus.COMPLETED
+        self.state.current_step = "Completed"
+
+        print("\n" + "=" * 80)
+        print("RoadmapGPT Completed Successfully!")
+        print("=" * 80)
+
+        return final_guide
 
 def kickoff():
-    content_flow = ContentFlow()
-    content_flow.kickoff()
 
+    flow = GuideGenerationFlow()
+
+    try:
+
+        result = flow.kickoff(
+            inputs={
+                "topic": input("Enter Topic: "),
+                "yt_link": "",
+                "web_link": "",
+                "arxiv_link": "",
+                "doc_paths": "",
+            }
+        )
+
+        print("\n" + "=" * 80)
+        print("FINAL LEARNING GUIDE")
+        print("=" * 80)
+
+        print(result)
+
+    except KeyboardInterrupt:
+
+        print("\nExecution cancelled by user.")
+
+    except Exception as e:
+
+        print("\nFlow Execution Failed!")
+        print(f"Reason : {e}")
+
+        print("\nCurrent Flow State")
+        print("-" * 50)
+        print(f"Status        : {flow.state.status}")
+        print(f"Current Step  : {flow.state.current_step}")
+        print(f"Error Message : {flow.state.error_message}")
 
 def plot():
-    content_flow = ContentFlow()
-    content_flow.plot()
+    """Generate Flow Visualization."""
+    GuideGenerationFlow().plot()
 
+def run_crew():
+    kickoff()
 
 def run_with_trigger():
-    """
-    Run the flow with trigger payload.
-    """
-    import json
-    import sys
-
-    if len(sys.argv) < 2:
-        raise Exception("No trigger payload provided. Please provide JSON payload as argument.")
-
-    try:
-        trigger_payload = json.loads(sys.argv[1])
-    except json.JSONDecodeError:
-        raise Exception("Invalid JSON payload provided as argument")
-
-    content_flow = ContentFlow()
-
-    try:
-        result = content_flow.kickoff({"crewai_trigger_payload": trigger_payload})
-        return result
-    except Exception as e:
-        raise Exception(f"An error occurred while running the flow with trigger: {e}")
-
+    kickoff()
 
 if __name__ == "__main__":
     kickoff()
