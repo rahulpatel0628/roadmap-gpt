@@ -235,6 +235,7 @@ technical_writing:
     learning roadmap, code examples, projects, best practices, FAQs,
     recommended resources, and a clear next learning path.
 
+  agent: technical_writer
 
 content_editing:
   description: >
@@ -310,3 +311,5 @@ content_editing:
     A polished, professionally formatted Markdown learning guide that is
     technically accurate, beginner-friendly, grammatically correct,
     logically organized, visually clean, and ready for publication.
+
+  agent: content_editor
