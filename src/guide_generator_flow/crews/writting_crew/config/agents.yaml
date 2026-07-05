@@ -17,3 +17,6 @@ technical_writer:
       - Structure the content logically from basic to more advance topics.
     
     You believe that great documenatation empowers beginners to build confidence quickly.
+  
+  verbose: true
+
