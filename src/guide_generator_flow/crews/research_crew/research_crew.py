@@ -2,7 +2,8 @@ from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from crewai.agents.agent_builder.base_agent import BaseAgent
 from crewai_tools import (
-    #YoutubeChannelSearchTool,
+    YoutubeChannelSearchTool,
+    YoutubeVideoSearchTool,
     SeleniumScrapingTool,
     ScrapeWebsiteTool,
     ArxivPaperTool,
@@ -11,9 +12,16 @@ from crewai_tools import (
     TXTSearchTool,
     MDXSearchTool
 )
-from guide_generator_flow import llm
-##Tools
+import os
+from crewai import LLM
+from dotenv import load_dotenv
 
+load_dotenv()
+
+llm = LLM(
+    model=os.getenv("MODEL"),
+    api_key=os.getenv("OPENAI_API_KEY"),
+)
 
 
 @CrewBase
@@ -27,7 +35,8 @@ class ResearchCrew():
     tasks_config="config/tasks.yaml"
 
     
-    #yt_channel_search_tool=YoutubeChannelSearchTool()
+    yt_channel_search_tool=YoutubeChannelSearchTool()
+    yt_video_search_tool=YoutubeVideoSearchTool()
 
     web_scraping_tool=ScrapeWebsiteTool()
     selenium_search_tool=SeleniumScrapingTool()
@@ -53,7 +62,7 @@ class ResearchCrew():
     def youtube_specialist(self) -> Agent:
         return Agent(
             config=self.agents_config["youtube_specialist"],
-            #tools=[self.yt_channel_search_tool],
+            tools=[self.yt_channel_search_tool,self.yt_video_search_tool],
             llm=llm
         )
     
