@@ -1,28 +1,32 @@
 # 🚀 RoadmapGPT
 
-> **AI-Powered Personalized Learning Roadmap Generator**
+> **AI-Powered Multi-Agent Learning Roadmap Generator**
 
-RoadmapGPT is an AI-powered learning platform that transforms any topic into a structured, personalized learning roadmap. Instead of simply recommending resources, it researches multiple trusted sources—including YouTube, official documentation, technical blogs, research papers, and user-provided documents—to generate comprehensive learning guides.
+RoadmapGPT is an AI-powered learning platform that automatically researches, analyzes, and generates personalized learning roadmaps for any technical topic.
 
-Built using **CrewAI Flows** and a **multi-crew, multi-agent architecture**, RoadmapGPT helps learners answer one simple question:
+Instead of simply recommending resources, RoadmapGPT performs comprehensive research using multiple trusted sources—including YouTube, official documentation, technical blogs, GitHub repositories, research papers, and user-provided documents—and transforms the collected knowledge into a structured, beginner-friendly learning guide.
 
-> **"What should I learn, where should I learn it, and in what order?"**
+Built using **CrewAI Flows**, **CrewAI Multi-Agent Systems**, and **Groq LLMs**, RoadmapGPT follows a modular architecture that separates research, content generation, and workflow orchestration.
 
 ---
 
-# 🌟 Features
+# ✨ Features
 
-- 🤖 Multi-Crew AI Architecture
-- 🧠 Intelligent Research Coordination
-- 📺 YouTube Video & Channel Analysis
-- 🌐 Official Documentation & Web Research
-- 📄 Research Paper Analysis
-- 📚 PDF, Markdown & Text Document Processing
+- 🤖 Multi-Agent AI Architecture
+- 🔄 CrewAI Flow Orchestration
+- 🧠 Hierarchical Research Crew
+- ✍️ Sequential Writing Crew
+- 📺 YouTube Video & Channel Research
+- 🌐 Official Documentation Research
+- 📄 Academic Paper Analysis
+- 📚 PDF / Markdown / TXT Document Processing
 - 🔍 Multi-Source Knowledge Aggregation
-- 📝 Comprehensive Research Report Generation
-- 🛣️ Personalized Learning Roadmap Generation *(In Progress)*
-- ⚡ Built using CrewAI Flow
-- 🔧 Modular & Extensible Agent-Based Design
+- 📝 Beginner-Friendly Guide Generation
+- 💻 Practical Code Examples
+- 🛠 Project Recommendations
+- 📋 Best Practices & Common Mistakes
+- ⚡ Powered by Groq LLM
+- 🧩 Modular & Extensible Architecture
 
 ---
 
@@ -30,38 +34,53 @@ Built using **CrewAI Flows** and a **multi-crew, multi-agent architecture**, Roa
 
 Learning a new technology can be overwhelming.
 
-People often ask:
+Developers often struggle with questions like:
 
 - Where should I start?
-- Which resources are worth following?
+- Which resources are actually worth learning from?
 - What should I learn first?
 - Which projects should I build?
 - Which tutorials are outdated?
-- Which research papers are actually useful?
+- Which documentation should I follow?
+- Which research papers are useful?
 
-RoadmapGPT solves these problems by researching multiple trusted sources and generating a structured learning roadmap tailored to the user's learning goals.
+RoadmapGPT solves these problems by acting as an AI research assistant that automatically collects information from multiple trusted sources and converts it into a structured learning roadmap.
 
 ---
 
-# 🏗️ Architecture
+# 🏗️ System Architecture
 
 ```text
-                         User Input
-                              │
-                              ▼
-                    Guide Generation Flow
-                              │
-             ┌────────────────┴────────────────┐
-             │                                 │
-             ▼                                 ▼
-      Research Crew                    Writing Crew
-             │                                 │
-             ▼                                 ▼
-     Multi-Source Research         Learning Guide Generation
-             │                                 │
-             └──────────────┬──────────────────┘
-                            ▼
-                 Personalized Learning Guide
+                              User
+
+                                │
+                                ▼
+
+                      CrewAI Flow Engine
+
+                                │
+
+               ┌────────────────┴────────────────┐
+
+               ▼                                 ▼
+
+        Research Crew                     Writing Crew
+
+               │                                 │
+
+      ┌────────┼──────────┬──────────┐           │
+
+      ▼        ▼          ▼          ▼           ▼
+
+    Web    YouTube     Papers    Documents  Technical Writer
+                                                 │
+                                                 ▼
+                                          Content Editor
+
+                                │
+                                ▼
+
+                    Personalized Learning Guide
 ```
 
 ---
@@ -69,13 +88,18 @@ RoadmapGPT solves these problems by researching multiple trusted sources and gen
 # 📂 Project Structure
 
 ```text
-ROADMAPGPT/
+RoadmapGPT/
 │
 ├── src/
 │   └── guide_generator_flow/
+│
+│       ├── config/
+│       │   ├── llm.py
+│       │   ├── settings.py
+│       │   └── ...
 │       │
 │       ├── crews/
-│       │   │
+│       │
 │       │   ├── research_crew/
 │       │   │   ├── config/
 │       │   │   │   ├── agents.yaml
@@ -89,124 +113,127 @@ ROADMAPGPT/
 │       │       └── writing_crew.py
 │       │
 │       ├── tools/
-│       │   ├── __init__.py
-│       │   └── ...
 │       │
-│       ├── __init__.py
-│       └── main.py
+│       ├── flow.py
+│       ├── main.py
+│       └── __init__.py
 │
 ├── tests/
 ├── .env
-├── .gitignore
-├── AGENTS.md
 ├── pyproject.toml
-├── uv.lock
-└── README.md
+├── README.md
+└── uv.lock
 ```
 
 ---
 
 # 🤖 Research Crew
 
-The **Research Crew** is responsible for collecting comprehensive information from multiple trusted sources.
+The Research Crew is responsible for collecting, validating, and organizing knowledge from multiple trusted sources.
 
 ## 🧠 Research Manager
 
-Responsibilities:
+Responsibilities
 
-- Coordinate research tasks
-- Delegate work to specialists
+- Coordinate research activities
+- Delegate work to specialist agents
 - Validate collected information
 - Remove duplicate findings
-- Produce the final research report
-
----
-
-## 📺 YouTube Specialist
-
-Researches:
-
-- Educational videos
-- Tutorials
-- Playlists
-- Technical demonstrations
-- Channel recommendations
-
-Extracts:
-
-- Key concepts
-- Practical implementations
-- Learning sequence
-- Important timestamps
-- Recommended instructors
+- Compile the final research report
 
 ---
 
 ## 🌐 Web Specialist
 
-Researches:
+Researches
 
-- Official documentation
-- Technical blogs
-- GitHub repositories
+- Official Documentation
+- Technical Blogs
 - Tutorials
-- API references
-- Community discussions
-- Best practices
+- GitHub Repositories
+- Community Discussions
+- Best Practices
+
+---
+
+## 📺 YouTube Specialist
+
+Researches
+
+- Educational Videos
+- Tutorials
+- Complete Playlists
+- Technical Demonstrations
+- Recommended Channels
+
+Extracts
+
+- Key Concepts
+- Practical Implementations
+- Learning Sequence
+- Important Timestamps
 
 ---
 
 ## 📄 Academic Research Specialist
 
-Researches:
+Researches
 
-- arXiv papers
-- Survey papers
-- Research publications
-- Technical methodologies
+- arXiv Papers
+- Survey Papers
+- Technical Publications
 - Algorithms
-- State-of-the-art techniques
+- Research Methodologies
+- State-of-the-Art Techniques
 
 ---
 
 ## 📚 Document Specialist
 
-Processes:
+Processes
 
 - PDF Files
 - Markdown Files
-- Text Files
+- TXT Files
 - Technical Documentation
 
-Capabilities:
+Capabilities
 
 - Semantic Search
 - Knowledge Extraction
-- Document Summarization
 - Technical Analysis
+- Structured Summarization
 
 ---
 
 # ✍️ Writing Crew
 
-The **Writing Crew** converts research into a learner-friendly guide.
+The Writing Crew transforms research into a structured, beginner-friendly learning guide.
 
-Current responsibilities include:
+## 📝 Technical Writer
 
-- Organizing topics
-- Structuring learning order
-- Beginner → Intermediate → Advanced progression
-- Formatting Markdown output
-- Improving readability
+Responsibilities
 
-Future responsibilities:
+- Create beginner-friendly explanations
+- Organize learning topics
+- Explain concepts step-by-step
+- Add code examples
+- Recommend projects
+- Create logical learning progression
 
-- Curriculum planning
-- Weekly study plans
-- Practice questions
-- Project recommendations
-- Milestone generation
-- Skill assessments
+---
+
+## 📖 Content Editor
+
+Responsibilities
+
+- Improve readability
+- Correct grammar
+- Verify technical accuracy
+- Remove duplicate content
+- Improve formatting
+- Ensure beginner friendliness
+- Produce publication-quality documentation
 
 ---
 
@@ -214,70 +241,89 @@ Future responsibilities:
 
 ```text
 User Input
+
       │
+
       ▼
-Research Manager
+
+CrewAI Flow
+
       │
-      ├───────────────┐
-      ▼               ▼
-YouTube         Web Research
-      │               │
-      ├───────────────┤
-      ▼               ▼
-Research Papers   Documents
-      │               │
-      └───────┬───────┘
-              ▼
- Comprehensive Research Report
-              │
-              ▼
-        Writing Crew
-              │
-              ▼
- Personalized Learning Guide
+
+      ▼
+
+Research Crew
+
+      │
+
+      ▼
+
+Comprehensive Research Report
+
+      │
+
+      ▼
+
+Writing Crew
+
+      │
+
+      ▼
+
+Personalized Learning Guide
 ```
 
 ---
 
 # ⚙️ Technology Stack
 
-## Backend
+## Programming Language
 
 - Python 3.11+
+
+## AI Framework
+
 - CrewAI
-- CrewAI Flow
+- CrewAI Flows
 
-## AI
+## LLM
 
-- Large Language Models
-- Multi-Agent Systems
+- OPENAI
+
+## Data Validation
+
+- Pydantic
+
+## Configuration
+
+- Python-dotenv
 
 ## Research Tools
 
 - YouTube Search
-- YouTube Channel Search
 - Website Scraping
 - Selenium
-- arXiv Paper Search
+- Arxiv Search
 - PDF Search
 - Markdown Search
 - TXT Search
 
-## Future Backend
+## Planned Technologies
 
 - FastAPI
 - PostgreSQL
-- Redis
 - Docker
+- Redis
+- React
 
 ---
 
 # 🚀 Getting Started
 
-## Clone the Repository
+## Clone Repository
 
 ```bash
-git clone https://github.com/rahulpatel0628/roadmap-gpt.git
+git clone https://github.com/rahulpatel0628/RoadmapGPT.git
 ```
 
 ```bash
@@ -286,7 +332,7 @@ cd RoadmapGPT
 
 ---
 
-## Create a Virtual Environment
+## Create Virtual Environment
 
 ```bash
 python -m venv .venv
@@ -298,7 +344,7 @@ python -m venv .venv
 .venv\Scripts\activate
 ```
 
-### Linux / macOS
+### Linux/macOS
 
 ```bash
 source .venv/bin/activate
@@ -314,7 +360,7 @@ Using **uv**
 uv sync
 ```
 
-Or using **pip**
+Or
 
 ```bash
 pip install -e .
@@ -322,59 +368,93 @@ pip install -e .
 
 ---
 
-# 🔑 Environment Variables
+## Configure Environment Variables
 
-Create a `.env` file in the project root.
+Create a `.env` file.
 
 ```env
 GROQ_API_KEY=your_groq_api_key
+
+MODEL=groq/llama-3.3-70b-versatile
+
 SERPER_API_KEY=your_serper_api_key
+
+OPENAI_API_KEY=your_openai_api_key
 ```
 
-Add any additional API keys required by the tools you use.
+> **Note:** Some built-in CrewAI tools currently require an `OPENAI_API_KEY`. If you replace those tools with custom implementations in the future, this dependency can be removed.
 
 ---
 
-# 📌 Project Status
+## Run the Project
 
-## ✅ Completed
+```bash
+crewai run
+```
 
-- CrewAI Flow Setup
-- Research Crew
-- Research Manager
-- YouTube Specialist
-- Web Specialist
-- Academic Research Specialist
-- Document Specialist
-- Multi-Agent Architecture
-- Hierarchical Research Workflow
+or
+
+```bash
+uv run kickoff
+```
 
 ---
 
-## 🚧 In Progress
+# 📌 Current Development Status
 
-- Writing Crew
-- Learning Roadmap Generator
-- Curriculum Planner
-- Markdown Formatter
+## ✅ Phase 1 — Research Engine
+
+- [x] Multi-Agent Research Crew
+- [x] Research Manager
+- [x] Web Specialist
+- [x] YouTube Specialist
+- [x] Academic Research Specialist
+- [x] Document Specialist
+- [x] Hierarchical Workflow
 
 ---
 
-## 📅 Planned Features
+## ✅ Phase 2 — Guide Generation
 
-- Personalized Learning Paths
-- Weekly Study Plans
-- Project Recommendations
-- Quiz Generation
-- Progress Tracking
-- Resume Project Suggestions
-- Interactive AI Mentor
-- FastAPI Backend
-- Frontend Dashboard
-- Export to PDF
-- Export to Markdown
-- REST API
-- User Authentication
+- [x] Technical Writer
+- [x] Content Editor
+- [x] Sequential Writing Crew
+
+---
+
+## 🚧 Phase 3 — Flow Orchestration
+
+- [x] CrewAI Flow
+- [x] Flow State Management
+- [ ] Automatic Resource Discovery
+- [ ] Structured Outputs
+- [ ] Custom Search Tools
+
+---
+
+## 🚧 Phase 4 — Backend
+
+- [ ] FastAPI
+- [ ] REST API
+- [ ] Authentication
+- [ ] Database Integration
+
+---
+
+## 🚧 Phase 5 — Frontend
+
+- [ ] React UI
+- [ ] Dashboard
+- [ ] Learning Progress
+- [ ] Saved Roadmaps
+
+---
+
+## 🚧 Phase 6 — Deployment
+
+- [ ] Docker
+- [ ] GitHub Actions
+- [ ] Cloud Deployment
 
 ---
 
@@ -383,25 +463,43 @@ Add any additional API keys required by the tools you use.
 RoadmapGPT can generate learning roadmaps for:
 
 - Python
-- C++
 - SQL
-- Machine Learning
-- Deep Learning
-- MLOps
 - FastAPI
 - CrewAI
 - LangChain
 - LangGraph
+- Machine Learning
+- Deep Learning
+- MLOps
 - AI Engineering
-- Data Structures & Algorithms
-- System Design
 - Docker
 - Kubernetes
 - React
-- Java
-- Cloud Computing
+- System Design
+- Data Structures & Algorithms
 
-…and virtually any technical topic.
+...and virtually any technical subject.
+
+---
+
+# 🌟 Future Vision
+
+RoadmapGPT aims to become a complete AI-powered learning companion.
+
+Future versions will include:
+
+- Personalized Learning Paths
+- Weekly Study Plans
+- Interactive Quizzes
+- Hands-on Project Recommendations
+- Interview Preparation
+- Resume Project Suggestions
+- AI Mentor
+- Progress Tracking
+- PDF Export
+- Markdown Export
+- Web Dashboard
+- Learning Analytics
 
 ---
 
@@ -409,32 +507,16 @@ RoadmapGPT can generate learning roadmaps for:
 
 Contributions are welcome!
 
-If you have ideas for:
+You can contribute by:
 
-- New agents
-- Better prompts
-- Additional research tools
-- Improved workflows
-- Bug fixes
+- Improving prompts
+- Adding new agents
+- Creating custom tools
+- Optimizing workflows
+- Fixing bugs
+- Improving documentation
 
 Feel free to open an issue or submit a pull request.
-
----
-
-# 🛣️ Development Roadmap
-
-- [x] Research Crew
-- [x] Multi-Agent Architecture
-- [x] CrewAI Flow Integration
-- [ ] Writing Crew
-- [ ] Curriculum Planning Crew
-- [ ] Roadmap Generation
-- [ ] FastAPI Backend
-- [ ] Frontend UI
-- [ ] User Authentication
-- [ ] Progress Dashboard
-- [ ] Docker Deployment
-- [ ] Cloud Deployment
 
 ---
 
@@ -448,12 +530,14 @@ This project is licensed under the **MIT License**.
 
 **Rahul Patel**
 
-AI Engineer • Python Developer • Multi-Agent AI Enthusiast
+AI Engineer | Python Developer | Multi-Agent AI Enthusiast
 
-Passionate about building AI systems that simplify learning, automate research, and empower developers with structured learning experiences.
+Passionate about building AI systems that simplify learning through intelligent research, automation, and personalized guidance.
 
 ---
 
-## ⭐ Support the Project
+# ⭐ Support
 
-If you find **RoadmapGPT** useful, consider giving the repository a ⭐ on GitHub. Your support helps the project grow and motivates future development.
+If you find **RoadmapGPT** useful, consider giving the repository a **⭐ Star** on GitHub.
+
+Your support helps the project grow and motivates future development.
